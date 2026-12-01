@@ -16,3 +16,8 @@ dependencyResolutionManagement {
     }
 }
 
+rootProject.name = "atlas"
+
+include("libraries:atlas-common")
+include("services:identity-service")
+

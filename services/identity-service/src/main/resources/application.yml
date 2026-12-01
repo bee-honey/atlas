@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: identity-service
+
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${IDENTITY_SERVICE_PORT:8081}
+
+atlas:
+  identity:
+    namespace: ${IDENTITY_NAMESPACE:us}
+    default-page-size: 20
+
+logging:
+  level:
+    root: INFO
+    com.atlas.identity: DEBUG

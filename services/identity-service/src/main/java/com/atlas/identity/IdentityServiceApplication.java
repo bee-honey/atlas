@@ -1,19 +1,14 @@
 package com.atlas.identity;
 
-import com.atlas.common.AtlasInfo;
-import com.atlas.common.id.FidGenerator;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 
+@SpringBootApplication
+@ConfigurationPropertiesScan
 public class IdentityServiceApplication {
 
     public static void main(String[] args) {
-        System.out.println(
-            AtlasInfo.platformName() + " Identity Service"
-        );
-
-        String fid = FidGenerator.generate();
-        String frn = "identity.us.person." + fid;
-
-        System.out.println("Generated FID: " + fid);
-        System.out.println("Generated FRN: " + frn);
+        SpringApplication.run(IdentityServiceApplication.class, args);
     }
 }

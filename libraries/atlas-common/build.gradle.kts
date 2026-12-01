@@ -1,9 +1,3 @@
 plugins {
-    `java-library`
-}
-
-java {
-    toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
-    }
+    id("atlas.java-library")
 }

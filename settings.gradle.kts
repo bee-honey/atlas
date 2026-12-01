@@ -1,7 +1,6 @@
-
-rootProject.name = "atlas"
-
 pluginManagement {
+    includeBuild("build-logic")
+
     repositories {
         gradlePluginPortal()
         mavenCentral()

@@ -1,12 +1,5 @@
-
 plugins {
-    java
-}
-
-java {
-    toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
-    }
+    id("atlas.java-service")
 }
 
 dependencies {

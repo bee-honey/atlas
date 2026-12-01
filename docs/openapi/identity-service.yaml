@@ -1,0 +1,251 @@
+openapi: 3.1.0
+info:
+  title: Atlas Identity Service API
+  description: APIs for managing identities within the Atlas platform
+  version: 1.0.0
+servers:
+- url: http://127.0.0.1:8081
+  description: Generated server url
+tags:
+- name: Identities
+  description: Manage Atlas identities
+paths:
+  /api/v1/identities/{fid}:
+    get:
+      tags:
+      - Identities
+      summary: Retrieve an identity by FID
+      operationId: getIdentity
+      parameters:
+      - name: fid
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Identity found
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/IdentityResponse"
+        "404":
+          description: Identity not found
+    put:
+      tags:
+      - Identities
+      summary: Replace editable identity fields
+      operationId: replaceIdentity
+      parameters:
+      - name: fid
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateIdentityRequest"
+        required: true
+      responses:
+        "200":
+          description: Identity replaced
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/IdentityResponse"
+        "400":
+          description: Invalid request
+        "404":
+          description: Identity not found
+    delete:
+      tags:
+      - Identities
+      summary: Delete an identity
+      operationId: deleteIdentity
+      parameters:
+      - name: fid
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "204":
+          description: Identity deleted
+        "404":
+          description: Identity not found
+    patch:
+      tags:
+      - Identities
+      summary: Partially update an identity
+      operationId: patchIdentity
+      parameters:
+      - name: fid
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: "#/components/schemas/JsonNode"
+        required: true
+      responses:
+        "200":
+          description: Identity updated
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/IdentityResponse"
+        "400":
+          description: Invalid patch
+        "404":
+          description: Identity not found
+  /api/v1/identities:
+    get:
+      tags:
+      - Identities
+      summary: Search and paginate identities
+      operationId: searchIdentities
+      parameters:
+      - name: email
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: "createdAt,desc"
+      responses:
+        "200":
+          description: Matching identities
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/PageResponseIdentityResponse"
+        "400":
+          description: Invalid query
+    post:
+      tags:
+      - Identities
+      summary: Create an identity
+      operationId: createIdentity
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateIdentityRequest"
+        required: true
+      responses:
+        "201":
+          description: Created
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/IdentityResponse"
+        "400":
+          description: Invalid request
+components:
+  schemas:
+    UpdateIdentityRequest:
+      type: object
+      properties:
+        firstName:
+          type: string
+          maxLength: 100
+          minLength: 0
+        lastName:
+          type: string
+          maxLength: 100
+          minLength: 0
+        email:
+          type: string
+          format: email
+          maxLength: 254
+          minLength: 0
+      required:
+      - email
+      - firstName
+      - lastName
+    IdentityResponse:
+      type: object
+      description: Atlas identity representation
+      properties:
+        fid:
+          type: string
+          description: Unique 20-character identity FID
+          example: a7K9mP2xR5tL8nQ3vB6z
+        frn:
+          type: string
+          description: Fully qualified resource name
+          example: identity.us.person.a7K9mP2xR5tL8nQ3vB6z
+        firstName:
+          type: string
+        lastName:
+          type: string
+        email:
+          type: string
+          example: alice@example.com
+        createdAt:
+          type: string
+          format: date-time
+    CreateIdentityRequest:
+      type: object
+      properties:
+        firstName:
+          type: string
+          maxLength: 100
+          minLength: 0
+        lastName:
+          type: string
+          maxLength: 100
+          minLength: 0
+        email:
+          type: string
+          format: email
+          maxLength: 254
+          minLength: 0
+      required:
+      - email
+      - firstName
+      - lastName
+    JsonNode: {}
+    PageResponseIdentityResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/IdentityResponse"
+        page:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int64
+        hasNext:
+          type: boolean

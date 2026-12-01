@@ -4,6 +4,7 @@ import com.atlas.identity.model.Identity;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.function.UnaryOperator;
 
 public interface IdentityRepository {
 
@@ -12,4 +13,8 @@ public interface IdentityRepository {
     Optional<Identity> findByFid(String fid);
 
     List<Identity> findAll();
+
+    Optional<Identity> update(String fid, UnaryOperator<Identity> updater);
+
+    boolean delete(String fid);
 }

@@ -4,8 +4,10 @@ info:
   description: APIs for managing identities within the Atlas platform
   version: 1.0.0
 servers:
-- url: http://127.0.0.1:8081
+- url: http://localhost:8081
   description: Generated server url
+security:
+- bearerAuth: []
 tags:
 - name: Identities
   description: Manage Atlas identities
@@ -163,6 +165,19 @@ paths:
                 $ref: "#/components/schemas/IdentityResponse"
         "400":
           description: Invalid request
+  /api/v1/me:
+    get:
+      tags:
+      - current-user-controller
+      operationId: currentUser
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties: {}
 components:
   schemas:
     UpdateIdentityRequest:
@@ -249,3 +264,8 @@ components:
           format: int64
         hasNext:
           type: boolean
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

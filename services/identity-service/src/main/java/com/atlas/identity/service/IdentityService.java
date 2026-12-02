@@ -10,6 +10,7 @@ import com.atlas.identity.dto.CreateIdentityRequest;
 import com.atlas.identity.model.Identity;
 import com.atlas.identity.repository.IdentityRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.time.Instant;
 import java.util.List;
@@ -30,6 +31,7 @@ public class IdentityService {
         this.identityPatch = identityPatch;
     }
 
+    @PreAuthorize("hasAuthority('PERM_identity-write')")
     public Identity createIdentity(CreateIdentityRequest request) {
         String fid = FidGenerator.generate();
         String frn = "identity." + properties.namespace() + ".person." + fid;
@@ -46,24 +48,29 @@ public class IdentityService {
         return repository.create(identity);
     }
 
+    @PreAuthorize("hasAuthority('PERM_identity-read')")
     public Optional<Identity> getIdentity(String fid) {
         return repository.findByFid(fid);
     }
 
+    @PreAuthorize("hasAuthority('PERM_identity-write')")
     public Optional<Identity> replaceIdentity(String fid, UpdateIdentityRequest request) {
         return repository.update(fid, existing -> new Identity(
                 existing.fid(), existing.frn(), request.firstName(), request.lastName(),
                 request.email(), existing.createdAt()));
     }
 
+    @PreAuthorize("hasAuthority('PERM_identity-write')")
     public Optional<Identity> patchIdentity(String fid, JsonNode patch) {
         return repository.update(fid, existing -> identityPatch.apply(existing, patch));
     }
 
+    @PreAuthorize("hasAuthority('PERM_identity-delete')")
     public boolean deleteIdentity(String fid) {
         return repository.delete(fid);
     }
 
+    @PreAuthorize("hasAuthority('PERM_identity-read')")
     public PageResponse<Identity> searchIdentities(String email, int page,
                                                   Integer requestedSize, String sort) {
         int size = requestedSize == null ? properties.defaultPageSize() : requestedSize;
